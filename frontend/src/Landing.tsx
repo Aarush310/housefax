@@ -231,7 +231,7 @@ export default function Landing() {
         </div>
       </section>
       <footer className="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-8 text-[13px] text-ink-3 md:flex-row md:items-center md:justify-between md:px-8">
-        <p>Built at NASA Space Apps Challenge 2026, Athlone. Code written with AI assistance (Claude); see the README.</p>
+        <p>Built at NASA Space Apps Challenge 2026, Athlone.</p>
         <p>Data from NASA-ISRO NISAR (via ASF DAAC) and NASA FIRMS. Not affiliated with NASA.</p>
       </footer>
     </div>

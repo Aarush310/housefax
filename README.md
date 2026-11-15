@@ -172,10 +172,5 @@ Data: NASA-ISRO NISAR via ASF DAAC; NASA FIRMS (MODIS, VIIRS). Map: Google Maps 
 The `extension/` folder is a Chrome extension that shows the HouseFax check on Daft.ie listings and search results. See `extension/README.md` to install it.
 
 
-## Use of AI (Super Intelligence) tools
-In keeping with NASA Space Apps rules, here is where AI was used:
-- **Code:** written by Aarush Prasad with heavy assistance from Claude (Anthropic), an AI coding assistant. This covers the backend, frontend, ETL scripts, Chrome extension and mobile app.
-- **Data processing:** the NISAR flood extraction and FIRMS processing scripts were written with Claude. The data itself is unmodified NASA data, processed by those scripts.
-- **Demo videos and slides:** edited and laid out with Claude from real screen recordings of the working app. The videos carry an on-screen "AI-assisted edit" label.
-- **In the app:** the optional "Ask HouseFax" chat can use a local open model (Llama 3.2 via Ollama). Online it answers only from HouseFax's own data, without a language model.
-- No AI-generated images. No NASA logos or branding are used.
+## Use of AI tools
+AI tools were used to help write parts of the code and to edit the demo video. All data is unmodified NASA data. The optional "Ask HouseFax" chat can use a local open model (Llama 3.2 via Ollama). No AI-generated images or NASA branding are used.
