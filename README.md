@@ -4,6 +4,8 @@
 
 Built for NASA Space Apps 2026 (HackAthlone), challenge **Dancing with the SARs**.
 
+**Live:** https://housefax-three.vercel.app · **30-second demo:** https://housefax-three.vercel.app/demo/housefax-30s.mp4
+
 **Live:** https://housefax-three.vercel.app · [Try a flooded example](https://housefax-three.vercel.app/app?lat=53.32680&lng=-7.98060&q=Callows%20farmhouse%2C%20Clonmacnoise)
 
 ## The problem
@@ -168,3 +170,12 @@ Data: NASA-ISRO NISAR via ASF DAAC; NASA FIRMS (MODIS, VIIRS). Map: Google Maps 
 
 ## Chrome extension (Daft.ie)
 The `extension/` folder is a Chrome extension that shows the HouseFax check on Daft.ie listings and search results. See `extension/README.md` to install it.
+
+
+## Use of AI (Super Intelligence) tools
+In keeping with NASA Space Apps rules, here is where AI was used:
+- **Code:** written by Aarush Prasad with heavy assistance from Claude (Anthropic), an AI coding assistant. This covers the backend, frontend, ETL scripts, Chrome extension and mobile app.
+- **Data processing:** the NISAR flood extraction and FIRMS processing scripts were written with Claude. The data itself is unmodified NASA data, processed by those scripts.
+- **Demo videos and slides:** edited and laid out with Claude from real screen recordings of the working app. The videos carry an on-screen "AI-assisted edit" label.
+- **In the app:** the optional "Ask HouseFax" chat can use a local open model (Llama 3.2 via Ollama). Online it answers only from HouseFax's own data, without a language model.
+- No AI-generated images. No NASA logos or branding are used.
