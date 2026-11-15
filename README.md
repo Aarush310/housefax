@@ -3,6 +3,31 @@
 *Daft shows you the kitchen. HouseFax shows you what the satellites saw.*
 
 Built for NASA Space Apps 2026 (HackAthlone), challenge **Dancing with the SARs**.
+
+**Live:** https://housefax-three.vercel.app · [Try a flooded example](https://housefax-three.vercel.app/app?lat=53.32680&lng=-7.98060&q=Callows%20farmhouse%2C%20Clonmacnoise)
+
+## The problem
+About **50,000 Irish households** already sit in high-risk flood zones, rising to ~78,000 by 2100
+([Central Bank of Ireland](https://edit.centralbank.ie/publication/research-publications/staff-insights/household-exposure-to-flooding)).
+One flood can make a home uninsurable, and the official flood maps
+[don’t show individual properties](https://www.oireachtas.ie/en/debates/question/2024-02-07/127/).
+Buyers and renters usually find out after they sign. HouseFax shows them before.
+
+## Real data
+- **Flooding:** 7 NASA-ISRO NISAR L2 GCOV radar passes over the Shannon (Athlone to Shannonbridge), 19 Jun to 29 Oct 2026, via ASF DAAC.
+  Water is detected per 150 m cell from HV darkness + smoothness + HH (thresholds measured on the real scenes; see `etl/nisar_flood.py`).
+- **Fire:** NASA FIRMS MODIS + VIIRS detections, 2001-2025, harmonised and de-duplicated (`etl/firms_fires.py`).
+- **River:** live OPW water level at Athlone Weir (waterlevel.ie, CC BY 4.0).
+
+## What’s in the repo
+| Folder | What it is |
+|---|---|
+| `backend/` | FastAPI API: scoring, heatmaps, report, river, chat (`/api/*`) |
+| `frontend/` | React + Vite + Tailwind web app (landing page and `/app` map) |
+| `etl/` | Scripts that turn NISAR and FIRMS data into `backend/data/` |
+| `extension/` | Chrome extension that grades Daft.ie listings |
+| `mobile/` | Expo app (wraps the web app) |
+| `api/`, `vercel.json` | Vercel deployment |
 Type an address, or tap the map. HouseFax checks every NASA-ISRO **NISAR** radar pass for standing water
 (radar sees through Irish cloud, day and night) and every **NASA FIRMS** fire detection nearby. You get:
 
@@ -20,7 +45,7 @@ Needs Python 3.10+ and Node 18+.
 ./start.sh            # builds the web app, serves everything on http://localhost:8000
 ```
 
-Without a Google key the map falls back to free CARTO/OpenStreetMap tiles, so the app always works.
+Without a Google key the map falls back to free OpenStreetMap tiles, so the app always works.
 
 ### Add Google Maps (recommended for the demo)
 

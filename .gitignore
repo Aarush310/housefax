@@ -8,3 +8,4 @@ __pycache__/
 .vercel
 mobile/node_modules/
 backend/data/demo_backup/
+*.tsbuildinfo
