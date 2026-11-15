@@ -102,6 +102,8 @@ function FocusController({ focus }: { focus: Focus }) {
 
 function GoogleMapView(p: MapProps) {
   const [zoom, setZoom] = useState(p.focus.zoom)
+  // Programmatic moves (search, sample, my location) don't always fire zoom_changed, so sync here too.
+  useEffect(() => { setZoom(p.focus.zoom) }, [p.focus.key]) // eslint-disable-line react-hooks/exhaustive-deps
   const z = Math.round(zoom * 2) / 2
   const layers = useMemo(() => buildLayers(p, z), [p.flood, p.fire, p.show, p.selected, z]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
