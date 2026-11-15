@@ -4,16 +4,56 @@
   "short_name": "HouseFax",
   "version": "1.0.0",
   "description": "See what NASA satellites saw before you sign. Flood and fire history on every Daft.ie listing.",
-  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
-  "action": { "default_popup": "popup.html", "default_title": "HouseFax", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["storage"],
-  "host_permissions": ["https://www.daft.ie/*", "http://localhost:8000/*", "http://127.0.0.1:8000/*"],
-  "optional_host_permissions": ["http://*/*", "https://*/*"],
-  "content_scripts": [{
-    "matches": ["https://www.daft.ie/*"],
-    "js": ["content.js"],
-    "run_at": "document_idle"
-  }],
-  "web_accessible_resources": [{ "resources": ["fonts/*", "icons/*"], "matches": ["https://www.daft.ie/*"] }]
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HouseFax",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.daft.ie/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "https://*.vercel.app/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.daft.ie/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*",
+        "icons/*"
+      ],
+      "matches": [
+        "https://www.daft.ie/*"
+      ]
+    }
+  ]
 }
