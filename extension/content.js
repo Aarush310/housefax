@@ -184,9 +184,11 @@
     card.dataset.housefax = id
     const host = document.createElement('div')
     host.className = 'housefax-badge'
-    host.style.cssText = 'position:absolute;top:10px;right:10px;z-index:6;pointer-events:auto'
-    if (getComputedStyle(card).position === 'static') card.style.position = 'relative'
-    card.appendChild(host)
+    // Sit on the listing photo (featured cards have an agent banner across the top).
+    const holder = card.querySelector('[data-testid="imageContainer"]') || card
+    host.style.cssText = 'position:absolute;top:12px;left:12px;z-index:6;pointer-events:auto'
+    if (getComputedStyle(holder).position === 'static') holder.style.position = 'relative'
+    holder.appendChild(host)
     const l = await find(id)
     if (!l) { host.remove(); return }
     const res = await ask({ type: 'check', lat: l.lat, lng: l.lng })
