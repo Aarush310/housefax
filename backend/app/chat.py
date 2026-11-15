@@ -83,13 +83,24 @@ def fallback_answer(question: str, place: dict | None, check: dict | None, river
     if any(w in q for w in ("river", "shannon", "rising", "level", "now", "week", "predict", "forecast")) and river.get("latest_m"):
         out.append(f"The Shannon at {river['station_name']} is {river['latest_m']} m and {river['trend']} "
                    f"({river['change_7d_cm']} cm over 7 days). That's a trend, not a forecast.")
-    if check and any(w in q for w in ("ask", "question", "landlord", "seller")):
+    if check and any(w in q for w in ("ask", "question", "landlord", "seller", "agent")):
         out.append("Ask:\n" + "\n".join(f"- {x}" for x in check["questions"]))
+    if check and check.get("score") is not None and any(
+            w in q for w in ("safe", "rent", "buy", "worry", "risk", "flood", "score", "why", "insur")):
+        fl, fi = check["flood"], check["fire"]
+        out.append(f"{check['label']}: {check['score']}/100.")
+        out.append("What the satellites saw:\n"
+                   f"- Flooding: {fl['headline']}. {fl['detail']}\n"
+                   f"- Fire: {fi['headline']}.")
+        if fl["level"] in ("high", "medium"):
+            out.append("Before you sign, ask for the flood claims history and get a home insurance quote "
+                       "that includes flood cover. Insurers can refuse flood cover where water keeps coming back.")
+        else:
+            out.append("No standing water was seen at this spot, which is a good sign. Still check floodinfo.ie for the area.")
     if check and not out:
         out.append(check["summary"])
     if not out:
         out.append("Search an address or tap the map, and I can tell you what the satellites saw there.")
-    out.append("(Local AI is off: start Ollama for fuller answers.)")
     return "\n\n".join(out)
 
 

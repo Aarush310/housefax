@@ -62,7 +62,7 @@ export default function ChatPanel({ place, onClose }: { place: Place | null; onC
   }
 
   const statusLine = !status ? 'Checking local AI…'
-    : !status.running ? 'Local AI is off. Start the Ollama app for full answers.'
+    : !status.running ? 'Answers come only from HouseFax’s satellite records and the live river gauge.'
     : !status.installed ? `Run "ollama pull ${status.model}" in Terminal to enable full answers.`
     : `Runs privately on this computer (${status.model}). Answers use HouseFax data only.`
 
