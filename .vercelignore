@@ -1,0 +1,9 @@
+mobile
+extension
+qa
+etl
+.venv
+backend/data/demo_backup
+backend/data/nisar_cache
+backend/data/firms_raw_ireland_athlone.csv
+frontend/node_modules

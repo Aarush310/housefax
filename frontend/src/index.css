@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: #f5f7f4;   /* map paper */
+  --color-surface: #ffffff;
+  --color-ink: #13231f;     /* peat ink */
+  --color-ink-2: #4b5c56;   /* secondary text */
+  --color-ink-3: #7d8b86;   /* tertiary text */
+  --color-line: #dde3df;
+  --color-line-2: #c9d2cd;
+  --color-water: #1e6fd9;   /* Shannon blue */
+  --color-deep: #0b3d7a;
+  --color-mist: #e7f0fb;
+  --color-good: #23855a;
+  --color-warn: #b97c0c;
+  --color-bad: #c8412f;
+  --color-fire: #e2622b;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-water); outline-offset: 2px; border-radius: 6px; }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-2) transparent; }
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 0 rgba(19, 35, 31, .04), 0 12px 32px -12px rgba(19, 35, 31, .18);
+}
+
+/* One orchestrated moment: the radar image "scans" in on the landing page. */
+@keyframes scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes scanline { from { top: 0%; opacity: 1; } 92% { opacity: 1; } to { top: 100%; opacity: 0; } }
+.radar-scan { animation: scan 1.8s cubic-bezier(.3, .7, .2, 1) .15s both; }
+.radar-line { animation: scanline 1.8s cubic-bezier(.3, .7, .2, 1) .15s both; }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in .3s ease-out both; }
+
+@keyframes ping-soft { 0% { transform: scale(.7); opacity: .7 } 100% { transform: scale(2.4); opacity: 0 } }
+.ping-soft { animation: ping-soft 2s ease-out infinite; }
+
+input[type="range"] { accent-color: var(--color-water); }
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-scan, .radar-line, .fade-in, .ping-soft { animation: none !important; }
+  .radar-line { display: none; }
+}

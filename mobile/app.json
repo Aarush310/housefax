@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "HouseFax",
+    "slug": "housefax",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f5f7f4",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ie.housefax.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "HouseFax uses your location to check the home you're standing in.",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "ie.housefax.app",
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
+      "adaptiveIcon": {
+        "backgroundColor": "#13231f",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

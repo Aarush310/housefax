@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+frontend/.env
+__pycache__/
+*.pyc
+.venv/
+.env
+.vercel
+mobile/node_modules/
+backend/data/demo_backup/

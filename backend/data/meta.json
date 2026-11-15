@@ -1,0 +1,12 @@
+{
+  "mode": "live",
+  "flood_source": "NASA-ISRO NISAR L2 GCOV (HV/HH backscatter), 7 passes 2026-06-19 to 2026-10-29, via ASF DAAC",
+  "fire_source": "NASA FIRMS active fires, MODIS + VIIRS harmonized (2001-2025), confidence >= nominal, from the FIRMS Ireland country archive",
+  "aoi": {
+    "west": -8.075,
+    "south": 53.262,
+    "east": -7.905,
+    "north": 53.456,
+    "name": "River Shannon, Athlone to Shannonbridge"
+  }
+}
