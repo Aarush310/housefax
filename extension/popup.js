@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s)
-const DEFAULT = 'http://localhost:8000'
+const DEFAULT = 'https://housefax-three.vercel.app'
 
 async function refresh() {
   const { apiBase } = await chrome.storage.sync.get('apiBase')

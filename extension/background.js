@@ -1,5 +1,5 @@
 // HouseFax service worker: talks to the HouseFax API so the Daft page never has to.
-const DEFAULT_BASE = 'http://localhost:8000'
+const DEFAULT_BASE = 'https://housefax-three.vercel.app'
 const cache = new Map() // "lat,lng" -> { at, data }
 const TTL = 30 * 60 * 1000
 let active = 0
