@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ProjectLinks from './components/ProjectLinks'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import SearchBar from './components/SearchBar'
 import { Logo } from './App'
@@ -48,9 +49,12 @@ export default function Landing() {
           <a href="#data" className="hover:text-ink">The data</a>
           <a href="#who" className="hover:text-ink">Who it's for</a>
           <a href="#faq" className="hover:text-ink">FAQ</a>
+          <span className="h-4 w-px bg-line" aria-hidden="true" />
+          <ProjectLinks />
         </nav>
         <a href="/app" className="rounded-xl bg-ink px-4 py-2.5 text-[14px] font-semibold text-paper hover:bg-deep">Open the map</a>
       </header>
+      <div className="-mt-2 flex items-center gap-2 px-4 md:hidden"><ProjectLinks compact /></div>
 
       {/* Hero */}
       <section className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.05fr_.95fr] md:gap-14 md:px-8 md:pb-24 md:pt-10">

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMapsLibrary } from '@vis.gl/react-google-maps'
 import { AlertTriangle, ArrowLeft, Bot, FlaskConical, MousePointerClick } from 'lucide-react'
 import ChatPanel from './components/ChatPanel'
+import ProjectLinks from './components/ProjectLinks'
 import MapView, { HAS_GOOGLE, type Focus } from './components/MapView'
 import SearchBar from './components/SearchBar'
 import ResultPanel from './components/ResultPanel'
@@ -180,6 +181,7 @@ export default function App() {
       <aside className="absolute inset-y-0 left-0 z-20 hidden w-[440px] flex-col border-r border-line bg-surface md:flex">
         <div className="flex items-center justify-between px-6 pb-4 pt-5">
           <Logo /><DemoPill meta={meta} />
+          <div className="flex items-center gap-0.5"><ProjectLinks compact /></div>
         </div>
         <div className="px-6 pb-3"><SearchBar samples={samples} onSelect={(l, a, b) => run(l, a, b, 13.75)} /></div>
         {selected && (
@@ -192,7 +194,7 @@ export default function App() {
 
       {/* Mobile: floating search + layer controls, bottom sheet for results */}
       <div className="absolute inset-x-0 top-0 z-30 space-y-2 px-3 pt-[max(12px,env(safe-area-inset-top))] md:hidden">
-        <div className="panel flex items-center justify-between rounded-2xl px-3 py-2"><Logo /><DemoPill meta={meta} /></div>
+        <div className="panel flex items-center justify-between rounded-2xl px-3 py-2"><Logo /><DemoPill meta={meta} /><div className="flex items-center"><ProjectLinks compact /></div></div>
         <SearchBar compact samples={samples} onSelect={(l, a, b) => run(l, a, b, 13.75)} />
         {snap !== 'full' && <LayerControls compact show={show} setShow={setShow} dates={meta?.dates ?? []} dateIdx={dateIdx} setDateIdx={setDateIdx} />}
       </div>
